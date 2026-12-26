@@ -1,4 +1,5 @@
 import { SwitcherResult } from './lib/result.js';
+import { StrategiesType } from './lib/snapshot.js';
 
 export { SwitcherResult };
 
@@ -168,7 +169,7 @@ export class Switcher {
   /**
    * Adds a strategy for validation
    */
-  check(startegyType: string, input: string): Switcher;
+  check(startegyType: StrategiesType[keyof StrategiesType], input: string): Switcher;
 
   /**
    * Adds VALUE_VALIDATION input for strategy validation

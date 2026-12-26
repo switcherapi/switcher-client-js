@@ -1,5 +1,6 @@
 import { Switcher } from './switcher';
 import { SwitcherResult } from './lib/result';
+import { StrategiesType } from './lib/snapshot';
 
 /**
 * Quick start with the following 3 steps.
@@ -137,7 +138,7 @@ export type Criteria = {
    * 
    * @param strategy (StrategiesType) value to be evaluated
    */
-  and(strategy: string, input: string | string[]): Criteria;
+  and(strategy: StrategiesType[keyof StrategiesType], input: string | string[]): Criteria;
 
 }
 
@@ -321,7 +322,7 @@ declare class Key {
    * 
    * @param strategy (StrategiesType) value to be evaluated
    */
-  when(strategy: string, input: string | string[]): Criteria;
+  when(strategy: StrategiesType[keyof StrategiesType], input: string | string[]): Criteria;
 
   /**
    * Return key response

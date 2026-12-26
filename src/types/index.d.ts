@@ -1,5 +1,6 @@
 import { Client, type SwitcherContext, type SwitcherOptions } from "../client";
 import { Switcher, SwitcherResult, type SwitcherExecutionResult } from "../switcher";
+import { StrategiesType } from "../lib/snapshot";
 
 export {
   Switcher,
@@ -7,5 +8,6 @@ export {
   SwitcherResult,
   SwitcherContext,
   SwitcherOptions,
-  SwitcherExecutionResult
+  SwitcherExecutionResult,
+  StrategiesType
 }
