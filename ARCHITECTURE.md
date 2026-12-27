@@ -132,29 +132,29 @@ surfaced only via `Client.subscribeNotifyError`.
 │                         Public API (index)                          │
 │                switcher-client.js → Client, Switcher,               │
 │                    SwitcherResult, StrategiesType                   │
-└───────────────┬───────────────────────────────────┬─────────────────┘
-                │                                    │
-        ┌───────▼────────┐                  ┌────────▼─────────┐
+└───────────────┬─────────────────────────────────────┬───────────────┘
+                │                                     │
+        ┌───────▼─────────┐                  ┌────────▼──────────┐
         │  Client (facade)│                  │ Switcher (builder/│
         │  src/client.js  │◄────getSwitcher──┤ request/execution)│
-        └───────┬─────────┘                  └────────┬──────────┘
-                │                                      │
-   ┌────────────┼─────────────────┐          ┌─────────┼─────────────┐
-   │            │                 │          │         │             │
-┌──▼───┐   ┌────▼─────┐    ┌──────▼───┐  ┌────▼───┐ ┌───▼────┐  ┌─────▼─────┐
-│Global │   │ Snapshot │    │ Snapshot │  │Bypasser│ │Resolver│  │Execution  │
-│Options│   │ (load/   │    │ Watcher  │  │(stub/  │ │(local  │  │Logger     │
-│/Auth/ │   │ validate)│    │(fs watch)│  │assume) │ │criteria│  │(throttle  │
-│Snapshot│  └────┬─────┘    └──────────┘  └────────┘ │engine) │  │ cache)    │
-└───────┘        │                                    └───┬────┘  └───────────┘
+        └─────────┬───────┘                  └───────────┬───────┘
+                  │                                      │
+   ┌──────────────┼─────────────────┐          ┌─────────┼────────────────┐
+   │              │                 │          │         │                │
+┌──▼─────┐   ┌────▼─────┐    ┌──────▼───┐  ┌───▼────┐ ┌──▼─────┐  ┌───────▼───┐
+│Global  │   │ Snapshot │    │ Snapshot │  │Bypasser│ │Resolver│  │Execution  │
+│Options │   │ (load/   │    │ Watcher  │  │(stub/  │ │(local  │  │Logger     │
+│/Auth/  │   │ validate)│    │(fs watch)│  │assume) │ │criteria│  │(throttle  │
+│Snapshot│   └────┬─────┘    └──────────┘  └────────┘ │engine) │  │ cache)    │
+└────────┘        │                                   └────┬───┘  └───────────┘
                   │                                        │
-           ┌──────▼───────┐                        ┌───────▼──────┐
+           ┌──────▼───────┐                        ┌───────▼───────┐
            │ Remote / Auth│◄───────────────────────┤ GlobalSnapshot│
-           │ (fetch layer)│    checkCriteria/        (in-memory     │
-           │              │    resolveSnapshot       domain data)  │
+           │ (fetch layer)│    checkCriteria/      │ (in-memory    │
+           │              │    resolveSnapshot     │ domain data)  │
            └──────┬───────┘                        └───────────────┘
                   │
-           ┌──────▼───────┐
+           ┌──────▼────────┐
            │ Switcher API  │
            │ (external)    │
            └───────────────┘
@@ -356,14 +356,14 @@ switcher.checkValue('U1').throttle(1000).isItOn()
         ▼
  #submit()
         │
-   ┌────┴─────────────────────┐
+   ┌────┴──────────────────────┐
    │ local mode?               │ remote/hybrid
    ▼                           ▼
 executeLocalCriteria()    validate() → Auth.auth() (if needed)
    │                           │
    ▼                     token === 'SILENT'?
-resolver.resolveCriteria        │yes            │no
-(Domain→Group→Config→Strategy)  ▼               ▼
+resolver.resolveCriteria       │yes                 │no
+(Domain→Group→Config→Strategy) ▼                    ▼
    │                    executeLocalCriteria  executeRemoteCriteria → remote.checkCriteria (HTTP)
    ▼                           │                    │
 SwitcherResult ◄───────────────┴────────────────────┘
