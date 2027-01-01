@@ -293,6 +293,9 @@ export type LoadSnapshotOptions = {
   fetchRemote?: boolean;
 }
 
+/**
+ * Key record used to store key response when bypassing criteria execution
+ */
 declare class Key {
 
   constructor(key: string);
